@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+library/references/
+library/assets/_candidates/
+.claude/settings.local.json
+carousel-kit.zip

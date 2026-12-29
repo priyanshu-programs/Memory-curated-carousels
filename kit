@@ -1,0 +1,12 @@
+#!/bin/sh
+# The same as kit.cmd, for Bash. (Bash breaks a .cmd file when a folder name has a space.)
+d=$(cd "$(dirname "$0")" && (pwd -W 2>/dev/null || pwd))
+export PYTHONUTF8=1 PLAYWRIGHT_BROWSERS_PATH="$d/.venv/browsers"
+ok='import sys; sys.exit(sys.version_info[:2] < (3, 10))'
+if "$d/.venv/Scripts/python.exe" -c "$ok" >/dev/null 2>&1; then exec "$d/.venv/Scripts/python.exe" "$d/_tools/kit.py" "$@"; fi
+if py -3 -c "$ok" >/dev/null 2>&1; then exec py -3 "$d/_tools/kit.py" "$@"; fi
+if python -c "$ok" >/dev/null 2>&1; then exec python "$d/_tools/kit.py" "$@"; fi
+echo 'STOP: this computer has no Python 3.10 or newer.'
+echo 'Get it from https://www.python.org/downloads/ and tick "Add python.exe to PATH" in the installer.'
+echo 'Then close this chat, open the folder again and say "start setup".'
+exit 9

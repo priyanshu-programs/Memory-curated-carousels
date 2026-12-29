@@ -1,0 +1,3 @@
+# Line endings matter to these two
+kit text eol=lf
+kit.cmd text eol=crlf
